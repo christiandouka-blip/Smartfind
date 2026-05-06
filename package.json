@@ -1,0 +1,17 @@
+{
+  "name": "smartfind",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Smartfind — local-first decision-support file retrieval (Phase 2: invoice intelligence).",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "mammoth": "^1.12.0",
+    "pdf-parse": "^1.1.4"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}

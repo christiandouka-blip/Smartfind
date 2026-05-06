@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smartfind</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+    <header class="hero hero--story" aria-labelledby="smartfind-title">
+      <div class="hero-story-inner">
+        <p class="eyebrow hero-eyebrow-label">Decision Support File Retrieval</p>
+        <h1 id="smartfind-title">Smartfind</h1>
+        <p class="hero-subtitle">Not just search — decision support for the right file</p>
+
+        <div class="hero-scene" id="heroScene">
+          <div class="hero-explainer" id="heroExplainer">
+            <p class="hero-scene-hint hero-scene-hint--empty" id="heroSceneHint" aria-hidden="true"></p>
+
+            <div class="hero-folder-band">
+              <div class="hero-folder-stage">
+                <div class="hero-slip-stack" id="heroSlipStack" aria-hidden="true">
+                  <span class="hero-slip" data-slip="0"></span>
+                  <span class="hero-slip" data-slip="1"></span>
+                  <span class="hero-slip" data-slip="2"></span>
+                  <span class="hero-slip" data-slip="3"></span>
+                </div>
+
+                <button
+                  type="button"
+                  class="hero-folder"
+                  id="heroFolder"
+                  aria-label="Open the guided story card for the selected step"
+                  aria-expanded="false"
+                  aria-controls="heroFlash"
+                >
+                  <span class="hero-folder-tab" aria-hidden="true"></span>
+                  <span class="hero-folder-body" aria-hidden="true">
+                    <span class="hero-folder-label">Workspace</span>
+                    <span class="hero-folder-lines" aria-hidden="true">
+                      <span class="hero-folder-line">File</span>
+                      <span class="hero-folder-line">Version</span>
+                      <span class="hero-folder-line">Trust</span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <div
+                class="hero-flash"
+                id="heroFlash"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="heroFlashTitle"
+                hidden
+              >
+                <div class="hero-flash-panel">
+                  <button type="button" class="hero-flash-close" id="heroFlashClose" aria-label="Close this card">
+                    ×
+                  </button>
+                  <div class="hero-flash-body" id="heroFlashBody"></div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="hero-carousel-nav" aria-label="Story cards">
+              <div
+                class="hero-carousel-dots"
+                id="heroCarouselDots"
+                role="tablist"
+                aria-label="Jump to explainer card"
+              ></div>
+              <p class="hero-carousel-helper">click to explore</p>
+            </nav>
+          </div>
+
+          <button
+            type="button"
+            class="hero-lens"
+            id="heroLens"
+            aria-label="Hide story and folder explorer"
+            aria-expanded="true"
+            aria-controls="heroExplainer"
+          >
+            <svg class="hero-lens-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle cx="26" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="3" />
+              <line x1="36" y1="36" x2="54" y2="54" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <circle cx="26" cy="26" r="6" fill="currentColor" opacity="0.15" />
+            </svg>
+            <span class="hero-lens-scan" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-dashboard">
+      <section class="panel search-section" aria-label="Search">
+        <div class="panel-header panel-header--split">
+          <div class="panel-header__text">
+            <h2 class="panel-title">Search your workspace</h2>
+            <p class="panel-sub">
+              Try <strong>invoice johnson</strong> (compare), <strong>contract &amp; invoice</strong> (multi‑intent), or a chip below.
+            </p>
+          </div>
+          <div class="connect-folder" id="connectFolderRoot" hidden>
+            <button type="button" class="connect-folder__btn" id="connectFolderBtn" aria-describedby="connectedFolderStatus">
+              <svg class="connect-folder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.4a2 2 0 0 1 1.5.7l1 1.2a2 2 0 0 0 1.5.7H18.5A2.5 2.5 0 0 1 21 10.1V17a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V7.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M12 11v5M9.5 13.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="connect-folder__label">Connect Folder</span>
+            </button>
+            <p class="connect-folder__status" id="connectedFolderStatus" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="search-panel">
+          <div class="search-bar-shell">
+            <label class="visually-hidden" for="searchInput">Search files</label>
+            <input type="text" id="searchInput" placeholder="e.g. invoice johnson, contract and invoice, latest invoice…" autocomplete="off">
+            <button
+              type="button"
+              class="search-history"
+              id="searchHistoryToggle"
+              aria-label="Recent searches"
+              aria-expanded="false"
+              aria-controls="searchHistoryPopover"
+              title="Recent searches"
+            >
+              <svg class="search-history-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.65" />
+                <path d="M12 12V8.25M12 12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="search-reset"
+              id="searchReset"
+              aria-label="Clear search and reset results"
+              title="Clear search and reset results"
+            >
+              <svg class="search-reset-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M12 4v2.2a6 6 0 1 1-5.6 8M12 4h3M12 4H9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <button type="button" id="searchButton">Search</button>
+          <div
+            id="searchHistoryPopover"
+            class="search-history-popover"
+            role="dialog"
+            aria-label="Recent searches"
+            aria-modal="true"
+            hidden
+          ></div>
+        </div>
+        <div class="chip-section">
+          <p class="chip-label" id="chipLabel">Suggested searches</p>
+          <div class="chip-row" id="chipRow" role="group" aria-labelledby="chipLabel"></div>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsTitle">
+        <div class="results-header">
+          <div>
+            <h2 class="panel-title" id="resultsTitle">Example workspace</h2>
+            <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="results-panel__body">
+          <div
+            id="searchResultsToast"
+            class="search-results-toast"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            hidden
+          ></div>
+          <div id="trustedStrip" class="trusted-strip" hidden aria-label="Trusted files"></div>
+          <div id="results" class="results-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appToast" class="app-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <div id="whyDrawer" class="drawer-root" hidden aria-hidden="true">
+    <button type="button" class="drawer-backdrop" id="whyDrawerBackdrop" aria-label="Close reasoning panel"></button>
+    <aside
+      class="drawer-panel"
+      id="whyDrawerPanel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+    >
+      <header class="drawer-header">
+        <h2 id="drawerTitle" class="drawer-title">Why Smartfind recommends this</h2>
+        <button type="button" class="drawer-close" id="whyDrawerClose" aria-label="Close">×</button>
+      </header>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div id="contextOverlay" class="overlay-root overlay-root--context" hidden aria-hidden="true">
+    <button type="button" class="overlay-backdrop" aria-label="Close context view"></button>
+    <aside class="overlay-panel overlay-panel--context" role="dialog" aria-modal="true" aria-label="View context">
+      <header class="overlay-head">
+        <p class="overlay-eyebrow">View Context</p>
+        <button type="button" class="overlay-close" aria-label="Close">×</button>
+      </header>
+      <div class="overlay-body" data-overlay-body></div>
+    </aside>
+  </div>
+
+  <div id="insightsOverlay" class="overlay-root overlay-root--insights" hidden aria-hidden="true">
+    <button type="button" class="overlay-backdrop" aria-label="Close insights view"></button>
+    <aside class="overlay-panel overlay-panel--insights" role="dialog" aria-modal="true" aria-label="Open with Insights">
+      <header class="overlay-head">
+        <p class="overlay-eyebrow">Open with Insights</p>
+        <button type="button" class="overlay-close" aria-label="Close">×</button>
+      </header>
+      <div class="overlay-body" data-overlay-body></div>
+    </aside>
+  </div>
+
+  <div id="compareOverlay" class="overlay-root overlay-root--compare" hidden aria-hidden="true">
+    <button type="button" class="overlay-backdrop" aria-label="Close compare view"></button>
+    <aside class="overlay-panel overlay-panel--compare" role="dialog" aria-modal="true" aria-label="Compare with recommended final">
+      <header class="overlay-head">
+        <p class="overlay-eyebrow">Compare with Final</p>
+        <button type="button" class="overlay-close" aria-label="Close">×</button>
+      </header>
+      <div class="overlay-body" data-overlay-body></div>
+    </aside>
+  </div>
+
+  <!-- Hero intro overlay: isolated layer above the app. Removable without touching app logic. -->
+  <div id="heroIntro" class="hero-intro" role="dialog" aria-modal="true" aria-label="Smartfind intro" aria-hidden="false">
+    <div class="hero-intro__inner">
+      <span class="hero-intro__line" aria-hidden="true"></span>
+      <h1 class="hero-intro__wordmark">Smartfind</h1>
+      <p class="hero-intro__subtitle">Not just search — decision support for the right file.</p>
+      <div class="hero-intro__marks" aria-hidden="true">
+        <span class="hero-intro__mark"></span>
+        <span class="hero-intro__mark"></span>
+        <span class="hero-intro__mark"></span>
+      </div>
+      <button type="button" class="hero-intro__cta" id="heroIntroEnter">
+        <span class="hero-intro__cta-label">Enter Smartfind</span>
+      </button>
+      <p class="hero-intro__micro">v1.0 · Decision Support · Local-first</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
